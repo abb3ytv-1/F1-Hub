@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  // Backgrounds
+  --bg-page: #fdf2f8;
+  --bg-card: #ffffff;
+  --bg-card-soft: #fce7f8;
+
+  // Pinks & lavender
+  --pink-hot: #ff6ec7;
+  --pink-soft: #ffb3e0;
+  --lavender: #c9a7ff;
+  --lavender-soft: #e4d4ff;
+
+  // Gradients
+  --gradient-glam: linear-gradient(135deg, #ff6ec7 0%, #c9a7ff 100%);
+  --gradient-glossy: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%);
+
+  // Text
+  --text-primary: #3d1f4d;
+  --text-secondary: #8c6fa3;
+  --text-muted: #b89fc7;
+
+  // Borders & shadows
+  --border-soft: #f4d9ee;
+  --shadow-glow: 0 8px 24px rgba(255, 110, 199, 0.25);
+  --shadow-soft: 0 4px 12px rgba(201, 167, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+}

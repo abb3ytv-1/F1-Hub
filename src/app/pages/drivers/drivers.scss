@@ -1,0 +1,224 @@
+.drivers-page {
+  min-height: 100vh;
+  padding: 4rem 6%;
+  background: #0f1014;
+  color: #f5f5f5;
+}
+
+.page-header {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+
+  color: #e10600;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.page-header h1 {
+  margin: 0 0 1rem;
+
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.page-header > p:last-child {
+  margin: 0;
+
+  color: #858691;
+  font-size: 1rem;
+}
+
+
+/* DRIVER GRID */
+
+.driver-list {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+
+/* DRIVER CARD */
+
+.driver-card {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 55px 1fr auto auto;
+  align-items: center;
+  gap: 1.25rem;
+
+  min-height: 150px;
+  padding: 1.5rem;
+
+  background: #17181d;
+  border: 1px solid #292a30;
+  border-radius: 14px;
+
+  color: #f5f5f5;
+  text-decoration: none;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+
+/* RED ACCENT */
+
+.driver-card::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  width: 4px;
+
+  background: #e10600;
+
+  transform: scaleY(0);
+
+  transform-origin: bottom;
+
+  transition: transform 0.2s ease;
+}
+
+
+/* HOVER */
+
+.driver-card:hover {
+  transform: translateY(-4px);
+
+  background: #1c1d23;
+  border-color: #e10600;
+}
+
+.driver-card:hover::before {
+  transform: scaleY(1);
+}
+
+
+/* NUMBER */
+
+.driver-number {
+  color: #e10600;
+
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+
+/* DRIVER NAME */
+
+.driver-info h2 {
+  margin: 0 0 0.5rem;
+
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.driver-info h2 span {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.driver-info p {
+  margin: 0;
+
+  color: #858691;
+
+  font-size: 0.9rem;
+}
+
+
+/* SHORT NAME */
+
+.driver-short-name {
+  color: #666872;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+
+/* ARROW */
+
+.driver-arrow {
+  color: #666872;
+
+  font-size: 1.5rem;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.driver-card:hover .driver-arrow {
+  color: #e10600;
+  transform: translateX(5px);
+}
+
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+  .driver-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .drivers-page {
+    padding: 2.5rem 1rem;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .driver-card {
+    grid-template-columns: 45px 1fr auto;
+
+    min-height: 120px;
+    padding: 1.25rem;
+  }
+
+  .driver-short-name {
+    display: none;
+  }
+
+  .driver-info h2 {
+    font-size: 1rem;
+  }
+
+  .driver-info h2 span {
+    font-size: 1.3rem;
+  }
+
+}

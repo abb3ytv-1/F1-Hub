@@ -1,0 +1,56 @@
+@if (race(); as r) {
+
+  <div class="race-detail">
+
+    <a class="back-link" routerLink="/races">← Back to Races</a>
+
+    <section class="race-hero">
+      <p class="eyebrow">ROUND {{ r.round }}</p>
+      <h1>{{ r.raceName ?? r.circuit?.circuitName }}</h1>
+      <p class="race-date">{{ formatDate(r.schedule?.race?.date) }}</p>
+    </section>
+
+    <section class="circuit-info-grid">
+
+      <article>
+        <span>Circuit</span>
+        <strong>{{ r.circuit?.circuitName }}</strong>
+      </article>
+
+      <article>
+        <span>Location</span>
+        <strong>{{ r.circuit?.city }}, {{ r.circuit?.country }}</strong>
+      </article>
+
+      <article>
+        <span>Circuit Length</span>
+        <strong>{{ r.circuit?.circuitLength }}</strong>
+      </article>
+
+      <article>
+        <span>Lap Record</span>
+        <strong>{{ r.circuit?.lapRecord }}</strong>
+      </article>
+
+      <article>
+        <span>Corners</span>
+        <strong>{{ r.circuit?.corners }}</strong>
+      </article>
+
+    </section>
+
+    @if (r.winner) {
+      <section class="winner-info">
+        <h2>Race Winner</h2>
+        <p>{{ r.winner.name }} {{ r.winner.surname }}</p>
+        @if (r.teamWinner) {
+          <p class="team-name">{{ r.teamWinner.teamName }}</p>
+        }
+      </section>
+    }
+
+  </div>
+
+} @else {
+  <div class="loading">Loading race...</div>
+}

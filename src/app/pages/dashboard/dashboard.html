@@ -1,0 +1,92 @@
+<div class="dashboard">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">2026 FORMULA 1 SEASON</p>
+      <h1>Welcome to <span>F1 Hub</span></h1>
+      <p class="hero-text">
+        Your home for race results, driver standings, and everything happening
+        on the Formula 1 grid.
+      </p>
+    </div>
+
+    <div class="hero-number">01</div>
+  </section>
+
+  <section class="stats-grid">
+
+    <article class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <p>Championship Leader</p>
+      @if (championshipLeader(); as leader) {
+        <h2>{{ leader.driver.name }} {{ leader.driver.surname }}</h2>
+        <strong>{{ leader.points }} PTS</strong>
+      } @else {
+        <h2>Loading...</h2>
+        <strong>&nbsp;</strong>
+      }
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon">🏁</div>
+      <p>Last Race</p>
+      @if (lastRace(); as race) {
+        <h2>{{ raceDisplayName(race) }}</h2>
+        <strong>
+          @if (race.winner) {
+            {{ race.winner.name }} {{ race.winner.surname }}
+          } @else {
+            TBD
+          }
+        </strong>
+      } @else {
+        <h2>Loading...</h2>
+        <strong>&nbsp;</strong>
+      }
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon">📅</div>
+      <p>Next Race</p>
+      @if (nextRace(); as race) {
+        <h2>{{ raceDisplayName(race) }}</h2>
+        <strong>{{ formatDate(race.schedule?.race?.date) }}</strong>
+      } @else {
+        <h2>Loading...</h2>
+        <strong>&nbsp;</strong>
+      }
+    </article>
+
+  </section>
+
+  <section class="standings-preview">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">CHAMPIONSHIP</p>
+        <h2>Top Drivers</h2>
+      </div>
+
+      <a routerLink="/standings">View full standings →</a>
+    </div>
+
+    <div class="standings-list">
+
+      @for (entry of topDrivers(); track entry.driverId) {
+        <div class="driver-row">
+          <span class="position">{{ entry.position }}</span>
+          <div class="driver-info">
+            <span class="driver-name">{{ entry.driver.name }} {{ entry.driver.surname }}</span>
+            <span class="team-name">{{ entry.team.teamName }}</span>
+          </div>
+          <strong>{{ entry.points }} PTS</strong>
+        </div>
+      } @empty {
+        <p>Loading standings...</p>
+      }
+
+    </div>
+
+  </section>
+
+</div>

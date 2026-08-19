@@ -1,0 +1,74 @@
+<div class="standings-page">
+
+  <div class="page-header">
+    <p class="eyebrow">2026 FORMULA 1 SEASON</p>
+    <h1>Standings</h1>
+    <p>Full championship standings for drivers and constructors.</p>
+  </div>
+
+  <div class="tab-switcher">
+    <button
+      [class.active]="activeTab() === 'drivers'"
+      (click)="setTab('drivers')">
+      Drivers
+    </button>
+    <button
+      [class.active]="activeTab() === 'constructors'"
+      (click)="setTab('constructors')">
+      Constructors
+    </button>
+  </div>
+
+  @if (activeTab() === 'drivers') {
+
+    <div class="standings-table">
+
+      <div class="standings-row header-row">
+        <span>Pos</span>
+        <span>Driver</span>
+        <span>Team</span>
+        <span>Wins</span>
+        <span>Points</span>
+      </div>
+
+      @for (entry of driverStandings(); track entry.driverId) {
+        <div class="standings-row">
+          <span class="position">{{ entry.position }}</span>
+          <span class="name">{{ entry.driver.name }} {{ entry.driver.surname }}</span>
+          <span class="team">{{ entry.team.teamName }}</span>
+          <span class="wins">{{ entry.wins }}</span>
+          <span class="points">{{ entry.points }}</span>
+        </div>
+      } @empty {
+        <p class="loading">Loading standings...</p>
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="standings-table">
+
+      <div class="standings-row header-row">
+        <span>Pos</span>
+        <span>Team</span>
+        <span>Wins</span>
+        <span>Points</span>
+      </div>
+
+      @for (entry of constructorStandings(); track entry.teamId) {
+        <div class="standings-row constructor-row">
+          <span class="position">{{ entry.position }}</span>
+          <span class="name">{{ entry.team.teamName }}</span>
+          <span class="wins">{{ entry.wins }}</span>
+          <span class="points">{{ entry.points }}</span>
+        </div>
+      } @empty {
+        <p class="loading">Loading standings...</p>
+      }
+
+    </div>
+
+  }
+
+</div>

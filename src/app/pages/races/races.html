@@ -1,0 +1,38 @@
+<div class="races-page">
+
+  <div class="page-header">
+    <p class="eyebrow">2026 FORMULA 1 SEASON</p>
+    <h1>Races</h1>
+    <p>Explore every round on the current F1 calendar.</p>
+  </div>
+
+  <div class="race-list">
+
+    @for (race of races(); track race.raceId) {
+
+      <a class="race-card" [routerLink]="['/races', race.round]">
+
+        <div class="race-round">
+          RD {{ race.round }}
+        </div>
+
+        <div class="race-info">
+          <h2>{{ raceDisplayName(race) }}</h2>
+          <p>{{ race.circuit?.city }}, {{ race.circuit?.country }}</p>
+        </div>
+
+        <div class="race-date">
+          {{ formatDate(race.schedule?.race?.date) }}
+        </div>
+
+        <div class="race-arrow">→</div>
+
+      </a>
+
+    } @empty {
+      <p>Loading races...</p>
+    }
+
+  </div>
+
+</div>

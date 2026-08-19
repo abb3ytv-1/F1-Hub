@@ -1,0 +1,115 @@
+.races-page {
+  min-height: 100vh;
+  padding: 3rem 6%;
+  background: #0f1014;
+  color: #f5f5f5;
+}
+
+.page-header {
+  max-width: 1200px;
+  margin: 0 auto 2.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #e10600;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+.page-header p {
+  margin-top: 0.75rem;
+  color: #a7a7b0;
+}
+
+.race-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.race-card {
+  display: grid;
+  grid-template-columns: 70px 1fr auto 24px;
+  align-items: center;
+  gap: 1.5rem;
+
+  padding: 1.25rem 1.5rem;
+
+  background: #17181d;
+  border: 1px solid #292a30;
+  border-radius: 12px;
+
+  text-decoration: none;
+  color: inherit;
+
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: #e10600;
+  }
+}
+
+.race-round {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e10600;
+  letter-spacing: 0.06em;
+}
+
+.race-info h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.race-info p {
+  margin: 0;
+  color: #a7a7b0;
+  font-size: 0.85rem;
+}
+
+.race-date {
+  color: #888994;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.race-arrow {
+  color: #666772;
+  font-size: 1.1rem;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.race-card:hover .race-arrow {
+  color: #e10600;
+  transform: translateX(3px);
+}
+
+@media (max-width: 700px) {
+  .races-page {
+    padding: 2rem 5%;
+  }
+
+  .race-card {
+    grid-template-columns: 50px 1fr 20px;
+    gap: 1rem;
+  }
+
+  .race-date {
+    display: none;
+  }
+}

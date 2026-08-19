@@ -1,0 +1,228 @@
+.dashboard {
+  min-height: 100vh;
+  padding: 3rem 6%;
+  background:
+    radial-gradient(circle at 15% 10%, #ffe3f6 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, #e8ddff 0%, transparent 40%),
+    var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* HERO */
+
+.hero {
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  min-height: 320px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--pink-hot);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  background: var(--gradient-glam);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text {
+  max-width: 550px;
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.hero-number {
+  font-size: clamp(8rem, 18vw, 15rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffd6f0 0%, #f0e4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* STAT CARDS */
+
+.stats-grid {
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  position: relative;
+  padding: 1.75rem;
+  overflow: hidden;
+
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-glossy);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card p {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  background: var(--gradient-glam);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* STANDINGS */
+
+.standings-preview {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.section-heading a {
+  color: var(--pink-hot);
+  text-decoration: none;
+  font-weight: 700;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.standings-list {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.driver-row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+
+  padding: 1.25rem 1.5rem;
+
+  border-bottom: 1px solid var(--border-soft);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.position {
+  color: var(--lavender);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.driver-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.driver-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.team-name {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.driver-row strong {
+  font-size: 0.95rem;
+  color: var(--pink-hot);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .dashboard { padding: 2rem 5%; }
+  .hero { min-height: 260px; }
+  .hero-number { display: none; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  .dashboard { padding: 1.5rem 1rem; }
+  .hero { min-height: auto; padding: 3rem 0; }
+  .hero h1 { font-size: 3.5rem; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .driver-row { grid-template-columns: 45px 1fr auto; }
+}

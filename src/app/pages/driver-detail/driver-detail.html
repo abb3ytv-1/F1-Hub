@@ -1,0 +1,131 @@
+@if (driver(); as d) {
+
+  <div class="driver-detail">
+
+    <section class="driver-hero">
+
+      <div class="driver-heading">
+
+        <p class="eyebrow">FORMULA 1 DRIVER</p>
+
+        <h1>
+          {{ d.name }}
+          <span>{{ d.surname }}</span>
+        </h1>
+
+        <p class="nationality">
+          {{ d.nationality }}
+        </p>
+
+        @if (team(); as t) {
+          <a class="team-link" [routerLink]="['/teams', t.teamId]">
+            {{ t.teamName }}
+          </a>
+        }
+
+      </div>
+
+      <div class="driver-number">
+        #{{ d.number }}
+      </div>
+
+    </section>
+
+    <section class="driver-info-grid">
+
+      <h2 class="section-title">About</h2>
+
+      <article>
+        <span>Short Name</span>
+        <strong>{{ d.shortName }}</strong>
+      </article>
+
+      <article>
+        <span>Nationality</span>
+        <strong>{{ d.nationality }}</strong>
+      </article>
+
+      <article>
+        <span>Driver Number</span>
+        <strong>#{{ d.number }}</strong>
+      </article>
+
+      <article>
+        <span>Birthday</span>
+        <strong>{{ d.birthday }}</strong>
+      </article>
+
+    </section>
+
+    <section class="season-stats-grid">
+
+      <h2 class="section-title">2026 Season So Far</h2>
+
+      <article>
+        <span>Races Entered: </span>
+        <strong>{{ racesEntered() }}</strong>
+      </article>
+
+      <article>
+        <span>Wins: </span>
+        <strong>{{ wins() }}</strong>
+      </article>
+
+      <article>
+        <span>Podiums: </span>
+        <strong>{{ podiums() }}</strong>
+      </article>
+
+      <article>
+        <span>Points: </span>
+        <strong>{{ seasonPoints() }}</strong>
+      </article>
+
+    </section>
+
+    @if (results().length > 0) {
+      <section class="race-results">
+
+        <h2 class="section-title">Race Results</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Round</th>
+              <th>Race</th>
+              <th>Grid</th>
+              <th>Finish</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of results(); track r.race.raceId) {
+              <tr>
+                <td>{{ r.race.round }}</td>
+                <td>{{ r.race.name }}</td>
+                <td>{{ r.result.gridPosition }}</td>
+                <td>
+                  @if (r.result.retired) {
+                    DNF
+                  } @else {
+                    {{ r.result.finishingPosition }}
+                  }
+                </td>
+                <td>{{ r.result.pointsObtained }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+      </section>
+    }
+
+  </div>
+
+} @else {
+
+  <div class="loading">
+    Loading driver...
+  </div>
+
+}
